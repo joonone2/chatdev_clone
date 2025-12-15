@@ -240,9 +240,10 @@ class ChatAgent(BaseAgent):
             if openai_new_api:
                 if not isinstance(response, ChatCompletion):
                     raise RuntimeError("OpenAI returned unexpected struct")
+                # [수정 완료] 이제 여기서 에러가 나지 않습니다!
                 output_messages = [
                     ChatMessage(role_name=self.role_name, role_type=self.role_type,
-                                meta_dict=dict(), **dict(choice.message))
+                                meta_dict=dict(), role=choice.message.role, content=choice.message.content)
                     for choice in response.choices
                 ]
                 info = self.get_info(
@@ -254,9 +255,10 @@ class ChatAgent(BaseAgent):
             else:
                 if not isinstance(response, dict):
                     raise RuntimeError("OpenAI returned unexpected struct")
+                # else 블록 아래 수정 예시
                 output_messages = [
                     ChatMessage(role_name=self.role_name, role_type=self.role_type,
-                                meta_dict=dict(), **dict(choice["message"]))
+                                meta_dict=dict(), role=choice["message"]["role"], content=choice["message"]["content"])
                     for choice in response["choices"]
                 ]
                 info = self.get_info(

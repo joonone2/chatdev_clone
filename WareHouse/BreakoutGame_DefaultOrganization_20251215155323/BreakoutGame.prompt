@@ -1,0 +1,1 @@
+Develop a classic arcade-style Breakout game using the Pygame library. The player should control a paddle at the bottom to bounce a ball and destroy bricks at the top. Include a scoring system that updates as bricks are broken. Display a 'Game Over' message if the ball hits the bottom of the screen. The game should run smoothly with consistent physics.
